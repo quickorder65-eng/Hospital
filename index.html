@@ -1,0 +1,1284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NovaCare Medical — Modern Private Hospital</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --white:#ffffff;
+      --bg:#f7fbff;
+      --text:#0f172a;
+      --muted:#475569;
+      --line:#e2e8f0;
+
+      --blue:#0056b3;       /* clinic blue */
+      --blue2:#0b74ff;      /* hover */
+      --green:#19a974;      /* accent */
+
+      --shadow: 0 14px 40px rgba(2,8,23,.08);
+      --shadowSoft: 0 10px 30px rgba(2,8,23,.06);
+
+      --radius: 16px;
+      --radius2: 22px;
+      --max: 1160px;
+    }
+
+    *{ box-sizing:border-box; }
+    html{ scroll-behavior:smooth; }
+    body{
+      margin:0;
+      font-family: "Poppins", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(900px 500px at 10% 0%, rgba(0,86,179,.07), transparent 60%),
+        radial-gradient(800px 500px at 90% 10%, rgba(25,169,116,.06), transparent 60%),
+        linear-gradient(180deg, var(--white), var(--bg));
+      line-height:1.6;
+    }
+
+    a{ color:inherit; text-decoration:none; }
+    img{ max-width:100%; display:block; }
+    .container{ width:min(var(--max), 92%); margin-inline:auto; }
+
+    /* ===== Top Bar ===== */
+    .topbar{
+      background: var(--white);
+      border-bottom: 1px solid var(--line);
+      font-size: .92rem;
+      color: var(--muted);
+    }
+    .topbar__inner{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap: 12px;
+      padding: 10px 0;
+      flex-wrap:wrap;
+    }
+    .topbar strong{ color: var(--text); font-weight:700; }
+    .pill{
+      display:inline-flex;
+      align-items:center;
+      gap: 10px;
+      padding: 7px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: #ffffffcc;
+      box-shadow: 0 6px 18px rgba(2,8,23,.04);
+    }
+    .pill b{ color: var(--blue); }
+
+    /* ===== Navbar ===== */
+    header{
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      background: rgba(255,255,255,.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(226,232,240,.85);
+    }
+    .nav{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding: 14px 0;
+      gap: 14px;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap: 10px;
+      font-weight: 800;
+      letter-spacing:.2px;
+      white-space:nowrap;
+    }
+    .logoMark{
+      width: 38px; height: 38px;
+      border-radius: 14px;
+      background:
+        radial-gradient(circle at 30% 25%, rgba(11,116,255,.18), transparent 55%),
+        radial-gradient(circle at 70% 70%, rgba(25,169,116,.14), transparent 55%),
+        linear-gradient(135deg, rgba(0,86,179,.18), rgba(25,169,116,.10));
+      border: 1px solid rgba(0,86,179,.18);
+      display:grid;
+      place-items:center;
+      box-shadow: 0 10px 26px rgba(0,86,179,.10);
+      position:relative;
+      overflow:hidden;
+    }
+    .logoMark:before{
+      content:"";
+      position:absolute; inset:-80% -80%;
+      background: conic-gradient(from 90deg, transparent 0 70%, rgba(25,169,116,.18) 80%, transparent 90%);
+      animation: spin 6.5s linear infinite;
+    }
+    .logoMark span{
+      position:relative;
+      color: var(--blue);
+      font-weight: 900;
+      font-size: 18px;
+    }
+    @keyframes spin{ to { transform: rotate(360deg); } }
+
+    .brand small{
+      display:block;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing:0;
+      font-size: .78rem;
+      margin-top: -3px;
+    }
+
+    nav .links{
+      display:flex;
+      align-items:center;
+      gap: 18px;
+    }
+    nav .links a{
+      font-weight: 600;
+      color: var(--muted);
+      padding: 10px 10px;
+      border-radius: 12px;
+      transition: .2s;
+    }
+    nav .links a:hover{
+      color: var(--text);
+      background: rgba(226,232,240,.55);
+    }
+
+    .btn{
+      border: 1px solid var(--line);
+      background: var(--white);
+      color: var(--text);
+      padding: 10px 14px;
+      border-radius: 999px;
+      cursor:pointer;
+      font-weight: 700;
+      transition: .2s;
+      display:inline-flex;
+      align-items:center;
+      gap: 10px;
+      white-space:nowrap;
+      box-shadow: 0 8px 22px rgba(2,8,23,.06);
+    }
+    .btn:hover{ transform: translateY(-1px); box-shadow: 0 12px 28px rgba(2,8,23,.08); }
+    .btn--primary{
+      background: var(--blue);
+      color: #fff;
+      border-color: rgba(0,86,179,.22);
+      box-shadow: 0 12px 28px rgba(0,86,179,.20);
+    }
+    .btn--primary:hover{
+      background: var(--blue2);
+      box-shadow: 0 16px 34px rgba(0,86,179,.25);
+    }
+
+    .hamburger{
+      display:none;
+      width:44px; height:44px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.95);
+      cursor:pointer;
+      transition:.2s;
+      align-items:center;
+      justify-content:center;
+      box-shadow: 0 10px 22px rgba(2,8,23,.06);
+    }
+    .hamburger:hover{ border-color: rgba(0,86,179,.25); }
+    .hamburger span{
+      width: 18px; height:2px; background: var(--text);
+      display:block; position:relative; border-radius:2px;
+    }
+    .hamburger span::before,
+    .hamburger span::after{
+      content:""; position:absolute; left:0;
+      width:18px; height:2px; background: var(--text);
+      border-radius:2px;
+    }
+    .hamburger span::before{ top:-6px; }
+    .hamburger span::after{ top:6px; }
+
+    .mobileMenu{
+      display:none;
+      border-top: 1px solid var(--line);
+      background: rgba(255,255,255,.92);
+      backdrop-filter: blur(12px);
+    }
+    .mobileMenu__inner{
+      padding: 12px 0 16px;
+      display:grid;
+      gap: 8px;
+    }
+    .mobileMenu__inner a{
+      padding: 12px 12px;
+      border-radius: 14px;
+      color: var(--muted);
+      background: rgba(226,232,240,.45);
+      border:1px solid var(--line);
+      transition: .2s;
+      font-weight: 650;
+    }
+    .mobileMenu__inner a:hover{ color: var(--text); border-color: rgba(0,86,179,.22); }
+    .mobileMenu__inner .btn{ justify-content:center; }
+
+    /* ===== Hero ===== */
+    .hero{
+      padding: 54px 0 40px;
+    }
+    .heroGrid{
+      display:grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 26px;
+      align-items:center;
+    }
+    .kicker{
+      display:inline-flex;
+      align-items:center;
+      gap: 10px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.92);
+      color: var(--muted);
+      width: fit-content;
+      box-shadow: 0 10px 24px rgba(2,8,23,.06);
+      font-weight:650;
+    }
+    .dot{
+      width: 9px; height:9px;
+      border-radius:999px;
+      background: var(--green);
+      box-shadow: 0 0 0 6px rgba(25,169,116,.12);
+    }
+    h1{
+      font-size: clamp(2rem, 3.4vw, 3.2rem);
+      line-height: 1.15;
+      letter-spacing: -0.7px;
+      margin: 14px 0 10px;
+    }
+    .lead{
+      margin: 0 0 18px;
+      color: var(--muted);
+      max-width: 62ch;
+      font-size: clamp(1rem, 1.08vw, 1.08rem);
+    }
+    .ctaRow{
+      display:flex;
+      gap: 12px;
+      flex-wrap:wrap;
+      align-items:center;
+      margin-top: 10px;
+    }
+    .miniMeta{
+      display:flex;
+      gap: 12px;
+      flex-wrap:wrap;
+      margin-top: 16px;
+      color: var(--muted);
+      font-size:.95rem;
+    }
+    .metaCard{
+      display:inline-flex;
+      align-items:center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.88);
+      box-shadow: 0 10px 22px rgba(2,8,23,.05);
+    }
+    .metaCard b{ color: var(--text); font-weight:800; }
+
+    /* Real IMG hero (not background) */
+    .heroCard{
+      border-radius: var(--radius2);
+      border: 1px solid var(--line);
+      background: #fff;
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      position:relative;
+    }
+    .heroFigure{
+      position:relative;
+      margin:0;
+      width:100%;
+      overflow:hidden;
+      border-bottom: 1px solid var(--line);
+    }
+    .heroImg{
+      width:100%;
+      height: 320px;
+      object-fit: cover;
+      display:block;
+      filter: saturate(1.05) contrast(1.02);
+    }
+    .imgOverlay{
+      position:absolute; inset:0;
+      background:
+        radial-gradient(900px 340px at 20% 20%, rgba(0,86,179,.14), transparent 60%),
+        radial-gradient(800px 300px at 85% 40%, rgba(25,169,116,.10), transparent 60%),
+        linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.90));
+      pointer-events:none;
+    }
+    .heroCardBody{
+      padding: 16px 16px 18px;
+    }
+    .heroCardBody h3{
+      margin: 0 0 6px;
+      letter-spacing: -.2px;
+    }
+    .heroCardBody p{
+      margin:0;
+      color: var(--muted);
+    }
+    .heroBadges{
+      display:flex;
+      gap: 10px;
+      flex-wrap:wrap;
+      margin-top: 14px;
+    }
+    .badge{
+      font-size: .85rem;
+      padding: 8px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(226,232,240,.45);
+      color: var(--muted);
+      font-weight: 650;
+    }
+    .badge strong{ color: var(--blue); }
+
+    /* ===== Sections ===== */
+    section{ padding: 60px 0; }
+    .sectionTitle{
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-end;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .sectionTitle h2{
+      margin:0;
+      font-size: clamp(1.5rem, 2.2vw, 2.1rem);
+      letter-spacing:-.4px;
+    }
+    .sectionTitle p{ margin:0; color: var(--muted); max-width: 70ch; }
+
+    /* Departments grid */
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+    .card{
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+      background: #fff;
+      box-shadow: var(--shadowSoft);
+      padding: 16px;
+      transition: .2s;
+      position:relative;
+      overflow:hidden;
+      min-height: 160px;
+    }
+    .card:hover{
+      transform: translateY(-4px);
+      box-shadow: 0 16px 36px rgba(2,8,23,.10);
+      border-color: rgba(0,86,179,.18);
+    }
+    .card::before{
+      content:"";
+      position:absolute; inset:-1px;
+      background:
+        radial-gradient(420px 220px at 18% 12%, rgba(0,86,179,.10), transparent 55%),
+        radial-gradient(360px 200px at 80% 60%, rgba(25,169,116,.08), transparent 55%);
+      pointer-events:none;
+    }
+    .icon{
+      width: 44px; height:44px;
+      border-radius: 16px;
+      display:grid;
+      place-items:center;
+      border: 1px solid rgba(0,86,179,.14);
+      background: rgba(0,86,179,.06);
+      box-shadow: 0 10px 18px rgba(0,86,179,.08);
+      position:relative;
+      z-index:1;
+    }
+    .icon--g{
+      border-color: rgba(25,169,116,.18);
+      background: rgba(25,169,116,.08);
+      box-shadow: 0 10px 18px rgba(25,169,116,.08);
+    }
+    .card h3{
+      margin: 12px 0 8px;
+      position:relative;
+      z-index:1;
+      letter-spacing:-.2px;
+      font-size: 1.05rem;
+    }
+    .card p{
+      margin:0;
+      color: var(--muted);
+      position:relative;
+      z-index:1;
+      font-size: .95rem;
+    }
+
+    /* Why choose */
+    .whyWrap{
+      display:grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: 16px;
+      align-items:stretch;
+    }
+    .panel{
+      border-radius: var(--radius2);
+      border: 1px solid var(--line);
+      background: #fff;
+      box-shadow: var(--shadowSoft);
+      overflow:hidden;
+    }
+    .panelPad{ padding: 18px; }
+    .bullets{
+      margin: 12px 0 0;
+      padding: 0;
+      list-style:none;
+      display:grid;
+      gap: 10px;
+    }
+    .bullets li{
+      display:flex;
+      gap: 12px;
+      align-items:flex-start;
+      padding: 12px 12px;
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      background: rgba(226,232,240,.35);
+    }
+    .check{
+      width: 26px; height:26px;
+      border-radius: 10px;
+      background: rgba(25,169,116,.12);
+      border: 1px solid rgba(25,169,116,.18);
+      display:grid;
+      place-items:center;
+      color: var(--green);
+      font-weight: 900;
+      flex: 0 0 auto;
+      margin-top: 1px;
+    }
+    .bullets b{ display:block; margin-bottom: 2px; letter-spacing:-.1px; }
+    .bullets span{ color: var(--muted); font-size: .95rem; }
+
+    /* Real IMG why section */
+    .whyFigure{
+      position:relative;
+      margin:0;
+      width:100%;
+      height: 100%;
+      min-height: 340px;
+      overflow:hidden;
+    }
+    .whyImg{
+      width:100%;
+      height:100%;
+      object-fit: cover;
+      filter: saturate(1.05) contrast(1.02);
+    }
+    .whyOverlay{
+      position:absolute; inset:0;
+      background:
+        radial-gradient(900px 340px at 20% 20%, rgba(0,86,179,.12), transparent 60%),
+        radial-gradient(800px 300px at 85% 40%, rgba(25,169,116,.10), transparent 60%),
+        linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.88));
+      pointer-events:none;
+    }
+
+    /* Doctors */
+    .doctorsGrid{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    .doc{
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+      background: #fff;
+      box-shadow: var(--shadowSoft);
+      overflow:hidden;
+      transition: .2s;
+    }
+    .doc:hover{
+      transform: translateY(-4px);
+      box-shadow: 0 16px 36px rgba(2,8,23,.10);
+      border-color: rgba(0,86,179,.18);
+    }
+
+    /* Real IMG doctors (not backgrounds) */
+    .docFigure{
+      margin:0;
+      position:relative;
+      height: 200px;
+      overflow:hidden;
+      border-bottom: 1px solid var(--line);
+    }
+    .docImg{
+      width:100%;
+      height:100%;
+      object-fit: cover;
+      filter: saturate(1.05) contrast(1.02);
+    }
+    .docOverlay{
+      position:absolute; inset:0;
+      background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.88));
+      pointer-events:none;
+    }
+
+    .docBody{
+      padding: 16px;
+    }
+    .docBody h3{
+      margin:0 0 6px;
+      letter-spacing:-.2px;
+    }
+    .docBody p{
+      margin:0;
+      color: var(--muted);
+      font-size: .95rem;
+    }
+    .docMeta{
+      display:flex;
+      gap: 10px;
+      flex-wrap:wrap;
+      margin-top: 12px;
+    }
+    .chip{
+      font-size:.84rem;
+      padding: 7px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(226,232,240,.45);
+      color: var(--muted);
+      font-weight:650;
+    }
+    .chip strong{ color: var(--blue); }
+
+    /* Testimonials */
+    .testGrid{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 12px;
+    }
+    blockquote{
+      margin:0;
+      padding: 18px;
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+      background: #fff;
+      box-shadow: var(--shadowSoft);
+      position:relative;
+      overflow:hidden;
+    }
+    blockquote::before{
+      content:"“";
+      position:absolute;
+      top: -10px;
+      right: 14px;
+      font-size: 64px;
+      color: rgba(0,86,179,.10);
+      font-weight: 900;
+      line-height:1;
+    }
+    blockquote p{ margin:0 0 12px; color: var(--muted); }
+    .who{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap: 10px;
+      font-weight: 800;
+      color: var(--text);
+      font-size: .95rem;
+    }
+    .who span:last-child{ color: var(--muted); font-weight: 650; font-size: .85rem; }
+
+    /* Footer */
+    footer{
+      margin-top: 10px;
+      padding: 28px 0 42px;
+      border-top: 1px solid var(--line);
+      background: rgba(255,255,255,.75);
+      backdrop-filter: blur(10px);
+    }
+    .footerGrid{
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 16px;
+      align-items:start;
+    }
+    .footerGrid h3{
+      margin:0 0 8px;
+      letter-spacing:-.2px;
+    }
+    .footerGrid p{
+      margin: 0 0 8px;
+      color: var(--muted);
+    }
+    .newsletter{
+      border-radius: var(--radius2);
+      border: 1px solid var(--line);
+      background: #fff;
+      box-shadow: var(--shadowSoft);
+      padding: 16px;
+    }
+    .newsletter label{
+      display:block;
+      font-weight:700;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+    .newsRow{
+      display:flex;
+      gap: 10px;
+      align-items:center;
+      flex-wrap:wrap;
+    }
+    input{
+      width:100%;
+      padding: 12px 12px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: rgba(248,250,252,.9);
+      color: var(--text);
+      outline:none;
+      transition:.2s;
+      font: inherit;
+    }
+    input:focus{
+      border-color: rgba(0,86,179,.30);
+      box-shadow: 0 0 0 4px rgba(0,86,179,.12);
+    }
+
+    .smallNote{
+      margin-top: 10px;
+      font-size: .9rem;
+      color: var(--muted);
+    }
+
+    /* Toast */
+    .toast{
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      width: min(420px, calc(100% - 32px));
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.92);
+      backdrop-filter: blur(12px);
+      box-shadow: var(--shadow);
+      padding: 14px;
+      display:none;
+      z-index: 9999;
+    }
+    .toast.show{ display:block; animation: pop .22s ease-out; }
+    @keyframes pop { from{ transform: translateY(8px); opacity:0; } to{ transform: translateY(0); opacity:1; } }
+    .toastRow{ display:flex; gap: 12px; justify-content:space-between; align-items:flex-start; }
+    .toastTitle{ font-weight:900; margin:0 0 4px; letter-spacing:-.1px; color: var(--text); }
+    .toastMsg{ margin:0; color: var(--muted); font-size:.95rem; }
+    .toastClose{
+      width: 38px; height:38px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: #fff;
+      cursor:pointer;
+      transition:.2s;
+      display:grid;
+      place-items:center;
+      font-weight:900;
+    }
+    .toastClose:hover{ border-color: rgba(0,86,179,.25); box-shadow: 0 10px 22px rgba(2,8,23,.06); }
+
+    /* Reveal */
+    .reveal{
+      opacity:0;
+      transform: translateY(12px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+    .reveal.is-visible{
+      opacity:1;
+      transform: translateY(0);
+    }
+
+    /* Responsive */
+    @media (max-width: 980px){
+      .heroGrid{ grid-template-columns: 1fr; }
+      .grid{ grid-template-columns: repeat(2, 1fr); }
+      .whyWrap{ grid-template-columns: 1fr; }
+      .doctorsGrid{ grid-template-columns: 1fr; }
+      .testGrid{ grid-template-columns: 1fr; }
+      .footerGrid{ grid-template-columns: 1fr; }
+      .heroImg{ height: 280px; }
+    }
+    @media (max-width: 820px){
+      nav .links{ display:none; }
+      .hamburger{ display:flex; }
+      .mobileMenu{ display:block; }
+      .mobileMenu[hidden]{ display:none; }
+      .docFigure{ height: 220px; }
+    }
+    @media (max-width: 520px){
+      .grid{ grid-template-columns: 1fr; }
+      .topbar__inner{ justify-content:flex-start; }
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce){
+      *{ animation:none !important; transition:none !important; scroll-behavior:auto !important; }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Top Bar -->
+  <div class="topbar">
+    <div class="container">
+      <div class="topbar__inner">
+        <div class="pill" aria-label="Emergency phone">
+          📞 <strong>24/7 Emergency:</strong> <b>555-0199</b>
+        </div>
+        <div class="pill" aria-label="Opening hours">
+          🕒 <strong>Hours:</strong> Mon–Sat 8:00–20:00 • Sun 9:00–16:00
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <header>
+    <div class="container">
+      <div class="nav">
+        <a class="brand" href="#home" aria-label="NovaCare Medical Home">
+          <div class="logoMark" aria-hidden="true"><span>+</span></div>
+          <div>
+            <div>NovaCare Medical</div>
+            <small>Modern Private Hospital & Clinic</small>
+          </div>
+        </a>
+
+        <nav aria-label="Primary navigation" class="links">
+          <a href="#home">Home</a>
+          <a href="#departments">Departments</a>
+          <a href="#doctors">Doctors</a>
+          <a href="#contact">Contact</a>
+          <a class="btn btn--primary" href="#contact" data-appointment>
+            Book Appointment →
+          </a>
+        </nav>
+
+        <button class="hamburger" id="menuBtn" aria-label="Open menu" aria-expanded="false">
+          <span></span>
+        </button>
+      </div>
+
+      <div class="mobileMenu" id="mobileMenu" hidden>
+        <div class="mobileMenu__inner">
+          <a class="mLink" href="#home">Home</a>
+          <a class="mLink" href="#departments">Departments</a>
+          <a class="mLink" href="#doctors">Doctors</a>
+          <a class="mLink" href="#contact">Contact</a>
+          <a class="btn btn--primary mLink" href="#contact" data-appointment style="justify-content:center;">
+            Book Appointment →
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <main id="home" class="hero">
+    <div class="container">
+      <div class="heroGrid">
+        <div class="reveal">
+          <div class="kicker">
+            <span class="dot" aria-hidden="true"></span>
+            Trusted care • Modern technology • Compassion first
+          </div>
+
+          <h1>World-Class Healthcare, Close to Home.</h1>
+          <p class="lead">
+            At NovaCare Medical, we combine advanced diagnostics with a calm, patient-centered experience.
+            Whether you need routine care or urgent support, you’ll be treated with respect, clarity, and genuine compassion.
+          </p>
+
+          <div class="ctaRow">
+            <a class="btn btn--primary" href="#doctors" id="findDoctorBtn">
+              Find a Doctor
+              <span aria-hidden="true">🩺</span>
+            </a>
+            <a class="btn" href="#departments">
+              Explore Departments
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+
+          <div class="miniMeta">
+            <div class="metaCard">✅ <b>Same-week</b> appointments</div>
+            <div class="metaCard">🧪 <b>On-site</b> lab & imaging</div>
+            <div class="metaCard">🌿 <b>Comfort-first</b> spaces</div>
+          </div>
+        </div>
+
+        <!-- ✅ PICTURE #1 (hero) -->
+        <aside class="heroCard reveal" aria-label="Clinic highlight card">
+          <figure class="heroFigure">
+            <img
+              class="heroImg"
+              src="https://images.pexels.com/photos/32428850/pexels-photo-32428850.jpeg?auto=compress&cs=tinysrgb&w=1600"
+              alt="Modern clinic interior with welcoming staff"
+              loading="lazy"
+              referrerpolicy="no-referrer"
+            />
+            <div class="imgOverlay" aria-hidden="true"></div>
+          </figure>
+          <div class="heroCardBody">
+            <h3>Your care, organized and clear</h3>
+            <p>
+              From check-in to follow-up, we keep communication simple. You’ll know what’s happening, why it matters,
+              and what the next step is—every time.
+            </p>
+            <div class="heroBadges" aria-label="Highlights">
+              <span class="badge"><strong>24/7</strong> Emergency</span>
+              <span class="badge"><strong>Board-certified</strong> specialists</span>
+              <span class="badge"><strong>Private</strong> patient rooms</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <!-- Departments -->
+  <section id="departments">
+    <div class="container">
+      <div class="sectionTitle reveal">
+        <div>
+          <h2>Departments & Services</h2>
+          <p>
+            Comprehensive care across key specialties—designed to be easy to access, easy to understand, and focused on your wellbeing.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid">
+        <article class="card reveal">
+          <div class="icon" aria-hidden="true">❤️</div>
+          <h3>Cardiology</h3>
+          <p>Heart health screening, ECG/echo diagnostics, and long-term care plans tailored to you.</p>
+        </article>
+
+        <article class="card reveal">
+          <div class="icon icon--g" aria-hidden="true">👶</div>
+          <h3>Pediatrics</h3>
+          <p>Gentle, family-friendly care—from wellness visits and vaccines to acute illness support.</p>
+        </article>
+
+        <article class="card reveal">
+          <div class="icon" aria-hidden="true">🚑</div>
+          <h3>24/7 Emergency</h3>
+          <p>Urgent care when you need it most, with rapid triage and dedicated emergency clinicians.</p>
+        </article>
+
+        <article class="card reveal">
+          <div class="icon icon--g" aria-hidden="true">🦴</div>
+          <h3>Orthopedics</h3>
+          <p>Injury treatment, joint pain solutions, imaging, and rehab pathways for faster recovery.</p>
+        </article>
+
+        <article class="card reveal">
+          <div class="icon" aria-hidden="true">🧠</div>
+          <h3>Neurology</h3>
+          <p>Evaluation for headaches, dizziness, neuropathy, and personalized treatment planning.</p>
+        </article>
+
+        <article class="card reveal">
+          <div class="icon icon--g" aria-hidden="true">🧪</div>
+          <h3>Diagnostics</h3>
+          <p>On-site lab testing and imaging to speed answers—so you can move forward with confidence.</p>
+        </article>
+
+        <article class="card reveal">
+          <div class="icon" aria-hidden="true">🫁</div>
+          <h3>Internal Medicine</h3>
+          <p>Preventive care, chronic condition management, and thoughtful long-term health strategies.</p>
+        </article>
+
+        <article class="card reveal">
+          <div class="icon icon--g" aria-hidden="true">🌿</div>
+          <h3>Wellness & Preventive Care</h3>
+          <p>Check-ups, screenings, and lifestyle support built around sustainable, realistic routines.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Choose -->
+  <section>
+    <div class="container">
+      <div class="sectionTitle reveal">
+        <div>
+          <h2>Why Choose NovaCare</h2>
+          <p>Because healthcare should feel safe, organized, and deeply human—especially when you’re worried.</p>
+        </div>
+      </div>
+
+      <div class="whyWrap">
+        <div class="panel reveal">
+          <div class="panelPad">
+            <h3 style="margin:0 0 6px; letter-spacing:-.2px;">Care built around you</h3>
+            <p style="margin:0; color:var(--muted);">
+              We prioritize clarity, comfort, and respect. You’ll never feel rushed—and you’ll always have space to ask questions.
+            </p>
+
+            <ul class="bullets" aria-label="Patient benefits">
+              <li>
+                <span class="check" aria-hidden="true">✓</span>
+                <div>
+                  <b>Top-tier Specialists</b>
+                  <span>Board-certified clinicians with deep expertise across core specialties.</span>
+                </div>
+              </li>
+              <li>
+                <span class="check" aria-hidden="true">✓</span>
+                <div>
+                  <b>State-of-the-art Technology</b>
+                  <span>Modern imaging and diagnostics for faster answers and better decisions.</span>
+                </div>
+              </li>
+              <li>
+                <span class="check" aria-hidden="true">✓</span>
+                <div>
+                  <b>Compassionate Care</b>
+                  <span>Warm, empathetic support from check-in to follow-up—every step of the way.</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- ✅ PICTURE #2 (why section) -->
+        <div class="panel reveal" aria-label="Clinic environment photo">
+          <figure class="whyFigure">
+            <img
+              class="whyImg"
+              src="https://images.unsplash.com/photo-1579684453423-f84349ef60b0?auto=format&fit=crop&w=1600&q=80"
+              alt="Advanced medical technology in a modern clinic"
+              loading="lazy"
+              referrerpolicy="no-referrer"
+            />
+            <div class="whyOverlay" aria-hidden="true"></div>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Doctors -->
+  <section id="doctors">
+    <div class="container">
+      <div class="sectionTitle reveal">
+        <div>
+          <h2>Meet Our Doctors</h2>
+          <p>
+            A curated team of specialists who listen carefully, explain clearly, and partner with you to create a plan you can trust.
+          </p>
+        </div>
+        <a class="btn" href="#contact" data-appointment>Book Now →</a>
+      </div>
+
+      <div class="doctorsGrid">
+        <article class="doc reveal">
+          <!-- ✅ PICTURE #3 -->
+          <figure class="docFigure">
+            <img
+              class="docImg"
+              src="https://images.unsplash.com/photo-1550831107-1553da8c8464?auto=format&fit=crop&w=1600&q=80"
+              alt="Doctor Maya Chen, cardiology specialist"
+              loading="lazy"
+              referrerpolicy="no-referrer"
+            />
+            <div class="docOverlay" aria-hidden="true"></div>
+          </figure>
+
+          <div class="docBody">
+            <h3>Dr. Maya R. Chen</h3>
+            <p>Cardiology • Preventive heart care • Advanced diagnostics</p>
+            <div class="docMeta">
+              <span class="chip"><strong>10+ yrs</strong> experience</span>
+              <span class="chip"><strong>Same-week</strong> visits</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="doc reveal">
+          <!-- ✅ PICTURE #4 -->
+          <figure class="docFigure">
+            <img
+              class="docImg"
+              src="https://images.unsplash.com/photo-1584516150909-c43483ee7932?auto=format&fit=crop&w=1600&q=80"
+              alt="Doctor Elias Morgan, pediatrics specialist"
+              loading="lazy"
+              referrerpolicy="no-referrer"
+            />
+            <div class="docOverlay" aria-hidden="true"></div>
+          </figure>
+
+          <div class="docBody">
+            <h3>Dr. Elias K. Morgan</h3>
+            <p>Pediatrics • Newborn care • Family-centered communication</p>
+            <div class="docMeta">
+              <span class="chip"><strong>Gentle</strong> approach</span>
+              <span class="chip"><strong>Weekend</strong> hours</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="doc reveal">
+          <!-- ✅ PICTURE #5 -->
+          <figure class="docFigure">
+            <img
+              class="docImg"
+              src="https://images.pexels.com/photos/32254665/pexels-photo-32254665.jpeg?auto=compress&cs=tinysrgb&w=1600"
+              alt="Doctor Sofia Patel, orthopedics specialist"
+              loading="lazy"
+              referrerpolicy="no-referrer"
+            />
+            <div class="docOverlay" aria-hidden="true"></div>
+          </figure>
+
+          <div class="docBody">
+            <h3>Dr. Sofia A. Patel</h3>
+            <p>Orthopedics • Sports injuries • Joint pain & recovery planning</p>
+            <div class="docMeta">
+              <span class="chip"><strong>Fast</strong> diagnostics</span>
+              <span class="chip"><strong>Rehab</strong> guidance</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section>
+    <div class="container">
+      <div class="sectionTitle reveal">
+        <div>
+          <h2>Patient Testimonials</h2>
+          <p>Real words from patients who trusted us during important moments.</p>
+        </div>
+      </div>
+
+      <div class="testGrid">
+        <blockquote class="reveal">
+          <p>
+            “From the moment I arrived, the staff made me feel calm and cared for. The doctor explained everything clearly,
+            and I never felt rushed. It was the best clinic experience I’ve had.”
+          </p>
+          <div class="who">
+            <span>— A. Reynolds</span>
+            <span>Outpatient Visit</span>
+          </div>
+        </blockquote>
+
+        <blockquote class="reveal">
+          <p>
+            “Our child was scared, but the pediatric team was so kind and patient. The facility is spotless and modern,
+            and we left feeling reassured and supported.”
+          </p>
+          <div class="who">
+            <span>— M. Karimova</span>
+            <span>Pediatrics</span>
+          </div>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" style="padding-bottom: 24px;">
+    <div class="container">
+      <div class="sectionTitle reveal">
+        <div>
+          <h2>Contact NovaCare</h2>
+          <p>We’re here to help. Call anytime for urgent needs, or book an appointment for non-emergency care.</p>
+        </div>
+      </div>
+
+      <div class="panel reveal">
+        <div class="panelPad" style="display:grid; gap:12px;">
+          <div class="pill" style="justify-content:space-between; border-radius: 16px;">
+            <span>📍 <strong>Address:</strong> 1200 Aurora Blvd, Suite 200, Springfield</span>
+            <span style="color:var(--muted);">Near Central Park</span>
+          </div>
+          <div class="pill" style="justify-content:space-between; border-radius: 16px;">
+            <span>✉️ <strong>Email:</strong> hello@novacaremedical.example</span>
+            <span style="color:var(--muted);">We reply within 1 business day</span>
+          </div>
+          <div class="pill" style="justify-content:space-between; border-radius: 16px;">
+            <span>📞 <strong>Appointments:</strong> 555-0124</span>
+            <span style="color:var(--muted);">New patients welcome</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footerGrid">
+        <div>
+          <h3>NovaCare Medical</h3>
+          <p><strong>Address:</strong> 1200 Aurora Blvd, Suite 200, Springfield</p>
+          <p><strong>Email:</strong> hello@novacaremedical.example</p>
+          <p><strong>24/7 Emergency:</strong> 555-0199</p>
+          <p style="margin-top:10px;">
+            We believe great healthcare is a partnership: clear information, respectful care, and support that continues after your visit.
+          </p>
+          <p class="smallNote">© <span id="year"></span> NovaCare Medical. All rights reserved.</p>
+        </div>
+
+        <div class="newsletter" aria-label="Newsletter signup">
+          <label for="newsEmail">Newsletter</label>
+          <div style="color:var(--muted); font-size:.95rem; margin-bottom:10px;">
+            Get practical wellness tips and clinic updates—no spam, ever.
+          </div>
+          <div class="newsRow">
+            <input id="newsEmail" type="email" placeholder="Enter your email" autocomplete="email" />
+            <button class="btn btn--primary" id="newsBtn" type="button">Sign Up</button>
+          </div>
+          <div class="smallNote">You can unsubscribe at any time.</div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true">
+    <div class="toastRow">
+      <div>
+        <div class="toastTitle" id="toastTitle">Done</div>
+        <p class="toastMsg" id="toastMsg">Thanks for signing up.</p>
+      </div>
+      <button class="toastClose" id="toastClose" aria-label="Close notification">✕</button>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const $ = (s, r=document) => r.querySelector(s);
+      const $$ = (s, r=document) => Array.from(r.querySelectorAll(s));
+
+      // Year
+      $("#year").textContent = new Date().getFullYear();
+
+      // Mobile menu
+      const menuBtn = $("#menuBtn");
+      const mobileMenu = $("#mobileMenu");
+
+      function closeMenu(){
+        mobileMenu.hidden = true;
+        menuBtn?.setAttribute("aria-expanded", "false");
+      }
+      function toggleMenu(){
+        const isHidden = mobileMenu.hidden;
+        mobileMenu.hidden = !isHidden;
+        menuBtn?.setAttribute("aria-expanded", String(isHidden));
+      }
+      menuBtn?.addEventListener("click", toggleMenu);
+      $$(".mLink").forEach(a => a.addEventListener("click", closeMenu));
+      window.addEventListener("resize", () => { if (window.innerWidth > 820) closeMenu(); });
+
+      // Reveal animations
+      const revealEls = $$(".reveal");
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+          if (e.isIntersecting) {
+            e.target.classList.add("is-visible");
+            io.unobserve(e.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      revealEls.forEach(el => io.observe(el));
+
+      // Toast
+      const toast = $("#toast");
+      const toastTitle = $("#toastTitle");
+      const toastMsg = $("#toastMsg");
+      const toastClose = $("#toastClose");
+      let toastTimer = null;
+
+      function showToast(title, msg){
+        toastTitle.textContent = title;
+        toastMsg.textContent = msg;
+        toast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove("show"), 4200);
+      }
+      toastClose?.addEventListener("click", () => toast.classList.remove("show"));
+
+      // Newsletter signup
+      const newsEmail = $("#newsEmail");
+      const newsBtn = $("#newsBtn");
+
+      function isValidEmail(email){
+        return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/i.test(email);
+      }
+
+      newsBtn?.addEventListener("click", () => {
+        const email = (newsEmail.value || "").trim();
+        if (!email || !isValidEmail(email)) {
+          showToast("Check your email", "Please enter a valid email address to subscribe.");
+          newsEmail.focus();
+          return;
+        }
+
+        // Demo persistence
+        try {
+          const prev = JSON.parse(localStorage.getItem("novacare_newsletters") || "[]");
+          if (!prev.includes(email)) prev.unshift(email);
+          localStorage.setItem("novacare_newsletters", JSON.stringify(prev.slice(0, 50)));
+        } catch (_) {}
+
+        newsEmail.value = "";
+        showToast("Subscribed", "Welcome to NovaCare updates. You’re all set!");
+      });
+
+      // Appointment button behavior
+      $$("[data-appointment]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          showToast("Booking request", "Scroll down to contact details or call 555-0124 to schedule.");
+        });
+      });
+
+      // Keyboard: Escape closes mobile menu + toast
+      window.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          closeMenu();
+          toast.classList.remove("show");
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
